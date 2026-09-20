@@ -54,8 +54,10 @@ function loadProjects(projects, index) {
         divProject.className = 'image-project';
         img.src = project.imgSrc;
         img.alt = project.imgAlt;
-        a.target = '_blank';
-        a.href = project.link;
+        if (project.link) {            
+            a.target = '_blank';
+            a.href = project.link;
+        }
         divOverlay.className = 'overlay';
         h1.textContent = project.title;
         pType.className = 'type';
