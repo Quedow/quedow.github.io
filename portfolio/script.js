@@ -1,7 +1,6 @@
 loadInternships();
 loadProjects();
 loadSkills();
-openOnHover();
 
 function getImage(image) {
     return `<img src="${image}" alt="" loading="lazy">`;
@@ -56,24 +55,5 @@ function loadSkills() {
         document.querySelector(`#${section} .logos`).innerHTML = list
             .map(({ name, image }) => `<div>${getImage(image)}${name}</div>`)
             .join('');
-    });
-}
-
-function openOnHover() {
-    let clicked = location.hash;
-    let timer;
-
-    const open = hash => {
-        clearTimeout(timer);
-        timer = setTimeout(() => location.replace(hash), 500);
-    };
-
-    document.querySelectorAll('section').forEach(section => {
-        section.addEventListener('mouseenter', () => open(`#${section.id}`));
-    });
-    document.querySelector('main').addEventListener('mouseleave', () => open(clicked));
-    document.addEventListener('click', () => {
-        clearTimeout(timer);
-        setTimeout(() => { clicked = location.hash; });
     });
 }
