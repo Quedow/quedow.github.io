@@ -1,93 +1,79 @@
-const moreToolsBtn = document.querySelector("#moreToolsBtn");
-moreToolsBtn.addEventListener("click", showMoreTools);
+loadInternships();
+loadProjects();
+loadSkills();
+openOnHover();
 
-const moreTools = document.querySelector("#more-tools"); 
-moreTools.style.display = "none";
-
-function showMoreTools() {
-    moreTools.style.display = moreTools.style.display === "none" ? "block" : "none";
+function getImage(image) {
+    return `<img src="${image}" alt="" loading="lazy">`;
 }
 
-const moreLangBtn = document.querySelector("#moreLangBtn");
-moreLangBtn.addEventListener("click", showMoreLang);
-
-const moreLang = document.querySelector("#more-lang");
-moreLang.style.display = "none";
-
-function showMoreLang() {
-    moreLang.style.display = moreLang.style.display === "none" ? "block" : "none";
-}
-
-const moreSoftwaresBtn = document.querySelector("#moreSoftwaresBtn");
-moreSoftwaresBtn.addEventListener("click", showMoreSoftwares);
-
-const moreSoftwares = document.querySelector("#more-softwares"); 
-moreSoftwares.style.display = "none";
-
-function showMoreSoftwares() {
-    moreSoftwares.style.display = moreSoftwares.style.display === "none" ? "block" : "none";
-}
-
-window.onload = function() {
-    loadProjects(apps, 0);
-    loadProjects(games, 1);
-    loadSkills(main, 2);
-    loadSkills(frameworks, 3);
-    loadSkills(languages, 4);
-    loadSkills(tools, 5);
-};
-
-function loadProjects(projects, index) {
-    const container = document.querySelectorAll('.grid-container')[index];
-    
-    if (!container) { return; }
-
-    projects.forEach(project => {
-        const divProject = document.createElement('div');
-        const img = document.createElement('img');
+function loadInternships() {
+    projects.dev.filter(project => project.company).forEach(project => {
+        const { title, company, date, image } = project;
         const a = document.createElement('a');
-        const divOverlay = document.createElement('div');
-        const h1 = document.createElement('h1');
-        const pType = document.createElement('p');
-        const pDate = document.createElement('p');
-
-        divProject.className = 'image-project';
-        img.src = project.imgSrc;
-        img.alt = project.imgAlt;
-        if (project.link) {            
-            a.target = '_blank';
-            a.href = project.link;
-        }
-        divOverlay.className = 'overlay';
-        h1.textContent = project.title;
-        pType.className = 'type';
-        pType.textContent = project.type;
-        pDate.textContent = project.date;
-
-        divOverlay.appendChild(h1);
-        divOverlay.appendChild(pType);
-        divOverlay.appendChild(pDate);
-        a.appendChild(divOverlay);
-        divProject.appendChild(img);
-        divProject.appendChild(a);
-        container.appendChild(divProject);
+        a.href = '#dev';
+        a.innerHTML = `${getImage(image)}<div><strong>${company}</strong><p>${title}</p></div><p>${date}</p>`;
+        a.addEventListener('click', () => showProject(project, 'dev'));
+        document.querySelector('#internships').append(a);
     });
 }
 
-function loadSkills(skills, index) {
-    const container = document.querySelectorAll('.grid-container')[index];
+function loadProjects() {
+    Object.entries(projects).forEach(([section, list]) => {
+        list.forEach(project => {
+            const button = document.createElement('button');
+            button.innerHTML = `${getImage(project.image)}<span>${project.title}</span>`;
+            button.addEventListener('click', () => showProject(project, section));
+            document.querySelector(`#${section} .roster`).append(button);
+        });
 
-    skills.forEach(skill => {
-        const div = document.createElement('div');
-        const img = document.createElement('img');
-        const p = document.createElement('p');
+        showProject(list[0], section);
+    });
+}
 
-        img.src = skill.imgSrc;
-        img.alt = skill.imgAlt;
-        p.textContent = skill.name;
+function showProject(project, section) {
+    const { title, type, company, language, date, link, image, cover } = project;
+    const lines = [company ? `${type} at ${company}` : type, language, date]
+        .filter(Boolean)
+        .map(line => `<p>${line}</p>`)
+        .join('');
 
-        div.appendChild(img);
-        div.appendChild(p);
-        container.appendChild(div);
+    document.querySelector(`#${section} .screen`).innerHTML = `${getImage(cover || image)}
+        <div>
+            <h3>${title}</h3>
+            ${lines}
+            ${link ? `<a class="button" href="${link}" target="_blank">${getLinkLabel(link)}</a>` : ''}
+        </div>`;
+}
+
+function getLinkLabel(link) {
+    if (link.includes('github.com')) { return 'View on GitHub'; }
+    return link.includes('itch.io') ? 'View on itch.io' : 'Visit the website';
+}
+
+function loadSkills() {
+    Object.entries(skills).forEach(([section, list]) => {
+        document.querySelector(`#${section} .logos`).innerHTML = list
+            .map(({ name, image }) => `<div>${getImage(image)}${name}</div>`)
+            .join('');
+    });
+}
+
+function openOnHover() {
+    let clicked = location.hash;
+    let timer;
+
+    const open = hash => {
+        clearTimeout(timer);
+        timer = setTimeout(() => location.replace(hash), 500);
+    };
+
+    document.querySelectorAll('section').forEach(section => {
+        section.addEventListener('mouseenter', () => open(`#${section.id}`));
+    });
+    document.querySelector('main').addEventListener('mouseleave', () => open(clicked));
+    document.addEventListener('click', () => {
+        clearTimeout(timer);
+        setTimeout(() => { clicked = location.hash; });
     });
 }

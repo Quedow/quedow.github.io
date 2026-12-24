@@ -1,304 +1,193 @@
-const apps = [
-    {
-        imgSrc: "images/icon/icon_skuld.jpg",
-        imgAlt: "icon_skuld",
-        link: "https://github.com/Quedow/Projects/blob/main/Skuld/README.md",
-        title: "Skuld",
-        type: "Gamify Tasks App - Flutter",
-        date: "10/24 - Now"
-    },
-    {
-        imgSrc: "images/icon/icon_auchan_business.png",
-        imgAlt: "icon_auchan_business",
-        link: "",
-        title: "Auchan Business Apps",
-        type: "Internship at Sopra Steria - Vue3/NestJs",
-        date: "02/24 - 08/24"
-    },
-    {
-        imgSrc: "images/icon/icon_shadow_garden.jpg",
-        imgAlt: "icon_shadow_garden",
-        link: "https://github.com/Quedow/shadow_garden/blob/master/README.md",
-        title: "Shadow Garden",
-        type: "Smart Music Player - Flutter",
-        date: "02/24 - Now"
-    },
-    {
-        imgSrc: "images/icon/icon_packshot_creator.png",
-        imgAlt: "icon_packshot_creator",
-        link: "https://github.com/Quedow/Projects/blob/main/Textile%20Packshot%20Image%20Creator/README.md",
-        title: "Packshot Creator",
-        type: "Internship at Decathlon SportsLab - python",
-        date: "05/23 - 09/23"
-    },
-    {
-        imgSrc: "images/icon/icon_disponibilite.png",
-        imgAlt: "icon_disponibilite",
-        link: "https://github.com/Quedow/Projects/blob/main/PLC%20Performance%20Calculator/README.md",
-        title: "PLC Performance Calculator",
-        type: "Internship at Decathlon Logistics - python",
-        date: "06/22 - 08/22"
-    },
-    {
-        imgSrc: "images/icon/icon_pill_dispenser.jpg",
-        imgAlt: "icon_pill_dispenser",
-        link: "https://github.com/Quedow/Projects/blob/main/Pill%20Dispenser/README.md",
-        title: "Pill Dispenser",
-        type: "Health - Arduino & Unity C#",
-        date: "01/22 - 05/22"
-    },
-    {
-        imgSrc: "images/icon/icon_internet_vision.png",
-        imgAlt: "icon_internet_vision",
-        link: "https://quedow.github.io/final-project-webvideo/index",
-        title: "Internet Vision",
-        type: "Parodic website - HTML/CSS/Js",
-        date: "08/22 - 12/22"
-    },
-    {
-        imgSrc: "images/icon/icon_more_projects.png",
-        imgAlt: "icon_more_projects",
-        link: "https://github.com/Quedow/Projects/blob/main/README.md",
-        title: "More Projects",
-        type: "Mobile apps, algorithms"
-    }
-];
+const projectsUrl = "https://github.com/Quedow/quedow.github.io/blob/main/portfolio/projects";
 
-const games = [
-    {
-        imgSrc: "images/icon/icon_tarot_game.png",
-        imgAlt: "icon_tarot_game",
-        link: "https://github.com/Quedow/tarot-game/blob/main/README.md",
-        title: "Tarot Game",
-        type: "Tarot Card Game - React",
-        date: "11/23 - Now"
-    },
-    {
-        imgSrc: "images/icon/icon_rootual.png",
-        imgAlt: "icon_rootual",
-        link: "https://altaezio.itch.io/rootual",
-        title: "Rootual",
-        type: "Global Game Jam - Unity C#",
-        date: "02/23 - 04/23"
-    },
-    {
-        imgSrc: "images/icon/icon_slide_arena.jpg",
-        imgAlt: "icon_slide_arena",
-        link: "https://quedow.itch.io/slide-arena",
-        title: "Slide Arena",
-        type: "Arcade - Unity C#",
-        date: "04/20 - 09/20"
-    },
-    {
-        imgSrc: "images/icon/icon_cinema_5d.png",
-        imgAlt: "icon_cinema_5d",
-        link: "https://quedow.itch.io/flee",
-        title: "Cinema 5D",
-        type: "VR Game - Unity C#",
-        date: "08/22 - 12/22"
-    },
-    {
-        imgSrc: "images/icon/icon_flee.jpg",
-        imgAlt: "icon_flee",
-        link: "https://quedow.itch.io/flee",
-        title: "FLEE",
-        type: "Survival horror - Unity C#",
-        date: "06/21 - 08/21"
-    },
-    {
-        imgSrc: "images/icon/icon_my_game_compnion.jpg",
-        imgAlt: "icon_my_game_compnion",
-        link: "https://github.com/Quedow/Projects/blob/main/My%20Game%20Companion/README.md",
-        title: "My Games Companion",
-        type: "Companion - Unity C#",
-        date: "07/21 - 01/22"
-    },
-    {
-        imgSrc: "images/icon/icon_color_back.jpg",
-        imgAlt: "icon_color_back",
-        link: "https://github.com/Quedow/Projects/blob/main/Color%20Back/README.md",
-        title: "Color Back",
-        type: "Platformer - Unity C#",
-        date: "01/22 - Break"
-    },
-    {
-        imgSrc: "images/icon/icon_hacking_point.jpg",
-        imgAlt: "icon_hacking_point",
-        link: "https://github.com/Quedow/hacking_point_minigame",
-        title: "Hacking Point",
-        type: "Arcade - python",
-        date: "05/22 - 07/22"
-    },
-    {
-        imgSrc: "images/icon/icon_pac-man.jpg",
-        imgAlt: "icon_pac-man",
-        link: "https://github.com/Quedow/PACMAN-2-PLAYERS",
-        title: "PACMAN 2 PLAYERS",
-        type: "Arcade - JavaFx",
-        date: "02/21 - 05/21"
-    },
-    {
-        imgSrc: "images/icon/icon_ahome.jpg",
-        imgAlt: "icon_ahome",
-        link: "https://github.com/Quedow/AHOME",
-        title: "AHOME",
-        type: "Survival - Java",
-        date: "10/20 - 12/20"
-    },
-    {
-        imgSrc: "images/icon/icon_quiz.jpg",
-        imgAlt: "icon_quiz",
-        link: "https://github.com/Quedow/QUIZ-OF-WHAT-YOU-WANT",
-        title: "Quiz of what you want",
-        type: "Quiz - JavaFx",
-        date: "04/21 - 48h"
-    }
-];
+const projects = {
+    dev: [
+        {
+            title: "Agent Company",
+            type: "Agentic Orchestrator",
+            language: "Rust/TypeScript",
+            date: "08/26 - Now",
+            link: `${projectsUrl}/agent-company/README.md`,
+            image: "images/icon/icon_agent_company.jpg",
+            cover: "images/cover/cover_agent_company.jpg"
+        },
+        {
+            title: "TARS",
+            type: "Personal AI Assistant",
+            language: "Python",
+            date: "03/26 - Now",
+            link: `${projectsUrl}/tars/README.md`,
+            image: "images/icon/icon_tars.jpg"
+        },
+        {
+            title: "Skuld",
+            type: "Gamified Tasks App",
+            language: "Flutter",
+            date: "10/24 - Now",
+            link: `${projectsUrl}/skuld/README.md`,
+            image: "images/icon/icon_skuld.jpg",
+            cover: "images/cover/cover_skuld.jpg"
+        },
+        {
+            title: "Auchan Business Apps",
+            type: "Internship",
+            company: "Sopra Steria",
+            language: "Vue 3/NestJS",
+            date: "02/24 - 08/24",
+            image: "images/icon/icon_auchan_business.jpg"
+        },
+        {
+            title: "Packshot Creator",
+            type: "Internship",
+            company: "Decathlon SportsLab",
+            language: "Python",
+            date: "05/23 - 09/23",
+            link: `${projectsUrl}/packshot-creator/README.md`,
+            image: "images/icon/icon_decathlon.jpg",
+            cover: "images/icon/icon_packshot_creator.jpg"
+        },
+        {
+            title: "PLC Performance Calculator",
+            type: "Internship",
+            company: "Decathlon Logistics",
+            language: "Python",
+            date: "06/22 - 08/22",
+            link: `${projectsUrl}/plc-performance-calculator/README.md`,
+            image: "images/icon/icon_decathlon.jpg",
+            cover: "images/cover/cover_plc_performance_calculator.jpg"
+        },
+        {
+            title: "Pill Dispenser",
+            type: "Health",
+            language: "Arduino & Unity C#",
+            date: "01/22 - 05/22",
+            link: `${projectsUrl}/pill-dispenser/README.md`,
+            image: "images/icon/icon_pill_dispenser.jpg",
+            cover: "images/cover/cover_pill_dispenser.jpg"
+        },
+        {
+            title: "Internet Vision",
+            type: "Parody Website",
+            language: "HTML/CSS/JS",
+            date: "08/22 - 12/22",
+            link: "https://quedow.github.io/final-project-webvideo/index",
+            image: "images/icon/icon_internet_vision.jpg"
+        },
+        {
+            title: "More Projects",
+            type: "Mobile Apps, Algorithms",
+            link: `${projectsUrl}/README.md`,
+            image: "images/icon/icon_more_projects.jpg"
+        }
+    ],
+    games: [
+        {
+            title: "Arena of 6",
+            type: "Cyberpunk Card Game",
+            language: "React/TypeScript",
+            date: "07/25 - Now",
+            link: `${projectsUrl}/arena-of-6/README.md`,
+            image: "images/icon/icon_arena_of_6.jpg"
+        },
+        {
+            title: "Tarot Game",
+            type: "Tarot Card Game",
+            language: "React",
+            date: "11/23 - Now",
+            link: "https://github.com/Quedow/tarot-game/blob/main/README.md",
+            image: "images/icon/icon_tarot_game.jpg",
+            cover: "images/cover/cover_tarot_game.jpg"
+        },
+        {
+            title: "Rootual",
+            type: "Global Game Jam",
+            language: "Unity C#",
+            date: "02/23 - 04/23",
+            link: "https://altaezio.itch.io/rootual",
+            image: "images/icon/icon_rootual.jpg",
+            cover: "images/cover/cover_rootual.jpg"
+        },
+        {
+            title: "Slide Arena",
+            type: "Arcade",
+            language: "Unity C#",
+            date: "04/20 - 09/20",
+            link: "https://quedow.itch.io/slide-arena",
+            image: "images/icon/icon_slide_arena.jpg",
+            cover: "images/cover/cover_slide_arena.jpg"
+        },
+        {
+            title: "Cinema 5D",
+            type: "VR Game",
+            language: "Unity C#",
+            date: "08/22 - 12/22",
+            link: "https://quedow.itch.io/flee",
+            image: "images/icon/icon_cinema_5d.jpg"
+        },
+        {
+            title: "FLEE",
+            type: "Survival Horror",
+            language: "Unity C#",
+            date: "06/21 - 08/21",
+            link: "https://quedow.itch.io/flee",
+            image: "images/icon/icon_flee.jpg",
+            cover: "images/cover/cover_flee.jpg"
+        },
+        {
+            title: "Color Back",
+            type: "Platformer",
+            language: "Unity C#",
+            date: "01/22 - Break",
+            link: `${projectsUrl}/color-back/README.md`,
+            image: "images/icon/icon_color_back.jpg"
+        },
+        {
+            title: "PACMAN 2 PLAYERS",
+            type: "Arcade",
+            language: "JavaFX",
+            date: "02/21 - 05/21",
+            link: "https://github.com/Quedow/PACMAN-2-PLAYERS",
+            image: "images/icon/icon_pac-man.jpg"
+        },
+        {
+            title: "AHOME",
+            type: "Survival",
+            language: "Java",
+            date: "10/20 - 12/20",
+            link: "https://github.com/Quedow/AHOME",
+            image: "images/icon/icon_ahome.jpg"
+        }
+    ]
+};
 
-const main = [
-    {
-        imgSrc: "images/logo/logo_vscode.png",
-        imgAlt: "logo_vscode",
-        name: "VS Code"
-    },
-    {
-        imgSrc: "images/logo/logo_figma.png",
-        imgAlt: "logo_figma",
-        name: "Figma"
-    },
-    {
-        imgSrc: "images/logo/logo_unity.png",
-        imgAlt: "logo_unity",
-        name: "Unity 3D"
-    },
-    {
-        imgSrc: "images/logo/logo_blender3d.png",
-        imgAlt: "logo_blender3d",
-        name: "Blender"
-    },
-    {
-        imgSrc: "images/logo/logo_krita.png",
-        imgAlt: "logo_krita",
-        name: "Krita"
-    },
-];
-
-
-const frameworks = [
-    {
-        imgSrc: "images/logo/logo_vuejs.png",
-        imgAlt: "logo_vuejs",
-        name: "Vue3.Js"
-    },
-    {
-        imgSrc: "images/logo/logo_react.png",
-        imgAlt: "logo_react",
-        name: "React"
-    },
-    {
-        imgSrc: "images/logo/logo_cordova.png",
-        imgAlt: "logo_cordova",
-        name: "Cordova"
-    },
-    {
-        imgSrc: "images/logo/logo_flask.png",
-        imgAlt: "logo_flask",
-        name: "Flask"
-    },
-    {
-        imgSrc: "images/logo/logo_nodejs.png",
-        imgAlt: "logo_nodejs",
-        name: "Node.Js"
-    },
-    {
-        imgSrc: "images/logo/logo_socketio.png",
-        imgAlt: "logo_socket.io",
-        name: "Socket.io"
-    },
-    {
-        imgSrc: "images/logo/logo_mongodb.png",
-        imgAlt: "logo_mongodb",
-        name: "MongoDB"
-    },
-];
-
-const languages = [
-    {
-        imgSrc: "images/logo/logo_python.png",
-        imgAlt: "logo_python",
-        name: "Python"
-    },
-    {
-        imgSrc: "images/logo/logo_html.png",
-        imgAlt: "logo_html",
-        name: "HTML"
-    },
-    {
-        imgSrc: "images/logo/logo_css.png",
-        imgAlt: "logo_css",
-        name: "CSS"
-    },
-    {
-        imgSrc: "images/logo/logo_js.png",
-        imgAlt: "logo_js",
-        name: "JavaScript"
-    },
-    {
-        imgSrc: "images/logo/logo_ts.png",
-        imgAlt: "logo_ts",
-        name: "TypeScript"
-    },
-    {
-        imgSrc: "images/logo/logo_java.png",
-        imgAlt: "logo_java",
-        name: "Java/JavaFx"
-    },
-    {
-        imgSrc: "images/logo/logo_csharp.png",
-        imgAlt: "logo_csharp",
-        name: "Unity C#"
-    },
-    {
-        imgSrc: "images/logo/logo_flutter.png",
-        imgAlt: "logo_flutter",
-        name: "Flutter"
-    }
-];
-
-const tools = [
-    {
-        imgSrc: "images/logo/logo_gitlab.png",
-        imgAlt: "logo_gitlab",
-        name: "GitLab"
-    },
-    {
-        imgSrc: "images/logo/logo_git.png",
-        imgAlt: "logo_git",
-        name: "Git"
-    },
-    {
-        imgSrc: "images/logo/logo_3dx.png",
-        imgAlt: "logo_3dx",
-        name: "3DX"
-    },
-    {
-        imgSrc: "images/logo/logo_clo3d.jpg",
-        imgAlt: "logo_clo3d",
-        name: "Clo 3D"
-    },
-    {
-        imgSrc: "images/logo/logo_matlab.png",
-        imgAlt: "logo_matlab",
-        name: "Matlab"
-    },
-    {
-        imgSrc: "images/logo/logo_premier_pro.png",
-        imgAlt: "logo_premier_pro",
-        name: "Premier Pro"
-    },
-    {
-        imgSrc: "images/logo/logo_animation.png",
-        imgAlt: "logo_animation",
-        name: "Animation"
-    },
-];
+const skills = {
+    dev: [
+        { name: "TypeScript", image: "images/logo/logo_ts.png" },
+        { name: "Vue 3", image: "images/logo/logo_vuejs.png" },
+        { name: "React", image: "images/logo/logo_react.png" },
+        { name: "Svelte", image: "images/logo/logo_svelte.png" },
+        { name: "HTML", image: "images/logo/logo_html.png" },
+        { name: "Node.js", image: "images/logo/logo_nodejs.png" },
+        { name: "Python", image: "images/logo/logo_python.png" },
+        { name: "MongoDB", image: "images/logo/logo_mongodb.png" },
+        { name: "Flutter", image: "images/logo/logo_flutter.png" },
+        { name: "Git", image: "images/logo/logo_git.png" },
+        { name: "Matlab", image: "images/logo/logo_matlab.png" }
+    ],
+    design: [
+        { name: "Figma", image: "images/logo/logo_figma.png" },
+        { name: "Krita", image: "images/logo/logo_krita.png" },
+        { name: "Animate", image: "images/logo/logo_animation.png" },
+        { name: "Premiere Pro", image: "images/logo/logo_premier_pro.png" }
+    ],
+    games: [
+        { name: "Unity C#", image: "images/logo/logo_csharp.png" },
+        { name: "Java/JavaFX", image: "images/logo/logo_java.png" },
+        { name: "Socket.io", image: "images/logo/logo_socketio.png" }
+    ],
+    modeling: [
+        { name: "Blender", image: "images/logo/logo_blender3d.png" },
+        { name: "Clo 3D", image: "images/logo/logo_clo3d.png" },
+        { name: "3DX", image: "images/logo/logo_3dx.png" }
+    ]
+};
